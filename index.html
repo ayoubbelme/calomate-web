@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaloMate — Your Nutrition Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        /* ── Food Logging section responsive fix ── */
+        .food-logging-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .food-logging-panel {
+            background: var(--bg2);
+            border-radius: 28px;
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .food-logging-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-logging-panel {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo"> <span>Calo</span>Mate</div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#ai">Food Logging</a></li>
+            <li><a href="#progress">Progress</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+        </ul>
+        <a href="https://drive.google.com/uc?export=download&id=1WVVv4nFeIAN2dTBZFpoxVw2RiCkWvmY4"
+            class="nav-cta">Download Free</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-orb orb1"></div>
+        <div class="hero-orb orb2"></div>
+        <div class="hero-orb orb3"></div>
+
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Now powered by USDA & Open Food Facts
+        </div>
+
+        <h1>Track nutrition.<br /><span class="grad">Achieve your goals.</span></h1>
+
+        <p class="hero-sub">
+            CaloMate is your intelligent nutrition companion — track calories, search for meals, monitor macros,
+            and visualize your health journey like never before.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#download" class="btn-primary"><span>📱</span> Get the App</a>
+            <a href="#features" class="btn-secondary">Explore Features →</a>
+        </div>
+
+        <div class="hero-phone-wrapper">
+            <div class="hero-phone">
+                <div class="phone-ring"></div>
+                <div class="phone-ring phone-ring2"></div>
+                <div class="phone-notch"></div>
+                <div class="phone-header">
+                    <div>
+                        <div class="phone-greeting">Good morning 👋</div>
+                        <div class="phone-name">Alex Carter</div>
+                    </div>
+                    <div class="phone-avatar">AC</div>
+                </div>
+                <div class="phone-ring-chart">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10" />
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="#4ADE80" stroke-width="10"
+                            stroke-dasharray="188" stroke-dashoffset="48" stroke-linecap="round"
+                            style="transition:stroke-dashoffset 1.5s ease" />
+                    </svg>
+                    <div class="phone-cal-label">
+                        <div class="phone-cal-num">1,642</div>
+                        <div class="phone-cal-sub">/ 2,100 kcal</div>
+                    </div>
+                </div>
+                <div class="phone-macros">
+                    <div class="macro-chip p"><span class="macro-chip-val">124g</span><span
+                            class="macro-chip-label">Protein</span></div>
+                    <div class="macro-chip c"><span class="macro-chip-val">180g</span><span
+                            class="macro-chip-label">Carbs</span></div>
+                    <div class="macro-chip f"><span class="macro-chip-val">48g</span><span
+                            class="macro-chip-label">Fats</span></div>
+                </div>
+                <div class="phone-meal">
+                    <div class="meal-icon" style="background:rgba(251,146,60,0.15)">🥣</div>
+                    <div class="meal-name">Oat Bowl</div>
+                    <div class="meal-cal">385 kcal</div>
+                </div>
+                <div class="phone-meal">
+                    <div class="meal-icon" style="background:rgba(74,222,128,0.12)">🥗</div>
+                    <div class="meal-name">Chicken Salad</div>
+                    <div class="meal-cal">520 kcal</div>
+                </div>
+                <div class="phone-meal">
+                    <div class="meal-icon" style="background:rgba(167,139,250,0.12)">🍌</div>
+                    <div class="meal-name">Banana</div>
+                    <div class="meal-cal">89 kcal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- POWERED BY -->
+    <div class="powered reveal">
+        <div class="powered-label">Powered by</div>
+        <div class="powered-logos">
+            <div class="powered-logo"><span>Open</span> Food Facts</div>
+            <div class="powered-logo"><span>USDA</span> FoodData Central</div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Features</span>
+                <h2>Everything you need<br />to master nutrition</h2>
+                <p class="section-desc">A complete toolkit for tracking, analyzing, and improving your nutrition —
+                    designed to keep you consistent.</p>
+            </div>
+            <div class="features-grid reveal">
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <div class="feature-title">Calorie Precision</div>
+                    <div class="feature-desc">Monitor daily calorie intake with exact precision. Set custom goals and
+                        get real-time progress tracking throughout your day.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚗️</div>
+                    <div class="feature-title">Macro Tracking</div>
+                    <div class="feature-desc">Track protein, carbs, and fats effortlessly. Visualize your macronutrient
+                        ratios and stay on target with dynamic charts.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📷</div>
+                    <div class="feature-title">Barcode Scanner</div>
+                    <div class="feature-desc">Scan any product barcode in under a second. Instantly pull full
+                        nutritional data from our database of 2.5 million+ foods.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏃</div>
+                    <div class="feature-title">Exercise Logging</div>
+                    <div class="feature-desc">Log workouts and monitor performance over time. Automatically calculate
+                        calories burned and adjust your daily targets.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Progress Analytics</div>
+                    <div class="feature-desc">Monitor your journey with comprehensive stats and visual insights. Spot
+                        trends, celebrate milestones, and stay motivated.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <div class="feature-title">Visual Journey</div>
+                    <div class="feature-desc">Document your transformation with photo tracking. See your progress come
+                        to life through a beautiful visual timeline.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MACRO SHOWCASE -->
+    <section class="macro-section" id="macros">
+        <div class="container">
+            <div class="macro-showcase reveal">
+                <div class="macro-visual">
+                    <div style="margin-bottom:28px">
+                        <div
+                            style="font-family:'Syne',sans-serif;font-size:13px;color:var(--green);letter-spacing:1px;margin-bottom:4px">
+                            TODAY'S MACROS</div>
+                        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700">Macro Breakdown</div>
+                    </div>
+                    <div class="macro-bar-row">
+                        <div class="macro-bar-label">
+                            <span class="macro-bar-name" style="color:#93c5fd">🔵 Protein</span>
+                            <span class="macro-bar-val">124g / 160g</span>
+                        </div>
+                        <div class="macro-bar-track">
+                            <div class="macro-bar-fill"
+                                style="width:77%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div>
+                        </div>
+                    </div>
+                    <div class="macro-bar-row">
+                        <div class="macro-bar-label">
+                            <span class="macro-bar-name" style="color:#fdba74">🟠 Carbs</span>
+                            <span class="macro-bar-val">180g / 240g</span>
+                        </div>
+                        <div class="macro-bar-track">
+                            <div class="macro-bar-fill"
+                                style="width:75%;background:linear-gradient(90deg,#f97316,#fb923c)"></div>
+                        </div>
+                    </div>
+                    <div class="macro-bar-row">
+                        <div class="macro-bar-label">
+                            <span class="macro-bar-name" style="color:#c4b5fd">🟣 Fats</span>
+                            <span class="macro-bar-val">48g / 65g</span>
+                        </div>
+                        <div class="macro-bar-track">
+                            <div class="macro-bar-fill"
+                                style="width:74%;background:linear-gradient(90deg,#8b5cf6,#a78bfa)"></div>
+                        </div>
+                    </div>
+                    <div
+                        style="margin-top:28px;padding-top:20px;border-top:1px solid var(--card-border);display:flex;gap:16px">
+                        <div style="text-align:center;flex:1">
+                            <div
+                                style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--green)">
+                                1,642</div>
+                            <div style="font-size:11px;color:var(--muted)">Calories In</div>
+                        </div>
+                        <div style="text-align:center;flex:1">
+                            <div
+                                style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--orange)">
+                                380</div>
+                            <div style="font-size:11px;color:var(--muted)">Burned</div>
+                        </div>
+                        <div style="text-align:center;flex:1">
+                            <div
+                                style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--purple)">
+                                1,262</div>
+                            <div style="font-size:11px;color:var(--muted)">Net Calories</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="macro-text">
+                    <span class="section-label">Macro Intelligence</span>
+                    <h3>Know exactly what<br />you're eating</h3>
+                    <p>Dial in your nutrition with precision macro tracking. Whether you're building muscle, losing fat,
+                        or simply eating well — CaloMate gives you the data to stay on course.</p>
+                    <div class="macro-pills">
+                        <span class="pill p">Protein optimization</span>
+                        <span class="pill c">Carb cycling</span>
+                        <span class="pill f">Fat ratios</span>
+                        <span class="pill p">Custom targets</span>
+                        <span class="pill c">Weekly reports</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" style="padding:120px 24px">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">How it works</span>
+                <h2>Simple to start,<br />powerful to grow</h2>
+            </div>
+            <div class="steps reveal">
+                <div class="step">
+                    <span class="step-num">01</span>
+                    <div class="step-title">Set Your Goals</div>
+                    <div class="step-desc">Input your weight, height, activity level and target. CaloMate calculates
+                        your optimal calorie and macro targets.</div>
+                </div>
+                <div class="step">
+                    <span class="step-num">02</span>
+                    <div class="step-title">Log Your Meals</div>
+                    <div class="step-desc">Search from millions of foods or snap a photo. Our AI identifies and logs
+                        everything in seconds.</div>
+                </div>
+                <div class="step">
+                    <span class="step-num">03</span>
+                    <div class="step-title">Track & Analyze</div>
+                    <div class="step-desc">Watch your daily stats update in real time. Get personalized insights on
+                        where to improve.</div>
+                </div>
+                <div class="step">
+                    <span class="step-num">04</span>
+                    <div class="step-title">See the Results</div>
+                    <div class="step-desc">Track your transformation over weeks and months with stunning visual progress
+                        reports.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FOOD LOGGING — responsive grid fix applied -->
+    <section class="ai-section" id="ai" style="padding:120px 24px">
+        <div class="container">
+            <div class="reveal" style="text-align:center;margin-bottom:64px">
+                <span class="section-label">Food Logging</span>
+                <h2 style="margin-bottom:16px">Two ways to log.<br />Zero effort.</h2>
+                <p
+                    style="color:var(--muted);font-size:17px;max-width:500px;margin:0 auto;font-weight:300;line-height:1.8">
+                    Scan any barcode or search from millions of foods — instant full nutritional data, every time.
+                </p>
+            </div>
+
+            <div class="food-logging-grid reveal">
+
+                <!-- BARCODE PANEL -->
+                <div class="food-logging-panel">
+                    <div
+                        style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:300px;height:200px;background:radial-gradient(ellipse,rgba(74,222,128,0.08) 0%,transparent 70%);pointer-events:none">
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+                        <div
+                            style="width:44px;height:44px;border-radius:14px;background:rgba(74,222,128,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px">
+                            📷</div>
+                        <div>
+                            <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700">Barcode Scanner
+                            </div>
+                            <div style="font-size:12px;color:var(--muted)">Point. Scan. Done.</div>
+                        </div>
+                    </div>
+                    <div
+                        style="background:#080c0a;border-radius:16px;border:1px solid rgba(255,255,255,0.06);padding:20px;margin-bottom:28px;position:relative;overflow:hidden">
+                        <div
+                            style="position:relative;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">
+                            <div
+                                style="position:absolute;top:8px;left:8px;width:24px;height:24px;border-top:2px solid var(--green);border-left:2px solid var(--green);border-radius:3px 0 0 0">
+                            </div>
+                            <div
+                                style="position:absolute;top:8px;right:8px;width:24px;height:24px;border-top:2px solid var(--green);border-right:2px solid var(--green);border-radius:0 3px 0 0">
+                            </div>
+                            <div
+                                style="position:absolute;bottom:8px;left:8px;width:24px;height:24px;border-bottom:2px solid var(--green);border-left:2px solid var(--green);border-radius:0 0 0 3px">
+                            </div>
+                            <div
+                                style="position:absolute;bottom:8px;right:8px;width:24px;height:24px;border-bottom:2px solid var(--green);border-right:2px solid var(--green);border-radius:0 0 3px 0">
+                            </div>
+                            <div class="scan-line"></div>
+                            <div style="display:flex;gap:2px;align-items:flex-end;opacity:0.5">
+                                <div style="width:2px;height:40px;background:var(--muted)"></div>
+                                <div style="width:1px;height:32px;background:var(--muted)"></div>
+                                <div style="width:3px;height:40px;background:var(--muted)"></div>
+                                <div style="width:1px;height:28px;background:var(--muted)"></div>
+                                <div style="width:2px;height:40px;background:var(--muted)"></div>
+                                <div style="width:1px;height:36px;background:var(--muted)"></div>
+                                <div style="width:3px;height:40px;background:var(--muted)"></div>
+                                <div style="width:2px;height:24px;background:var(--muted)"></div>
+                                <div style="width:1px;height:40px;background:var(--muted)"></div>
+                                <div style="width:2px;height:32px;background:var(--muted)"></div>
+                                <div style="width:3px;height:40px;background:var(--muted)"></div>
+                                <div style="width:1px;height:28px;background:var(--muted)"></div>
+                                <div style="width:2px;height:40px;background:var(--muted)"></div>
+                                <div style="width:1px;height:36px;background:var(--muted)"></div>
+                                <div style="width:3px;height:40px;background:var(--muted)"></div>
+                                <div style="width:2px;height:30px;background:var(--muted)"></div>
+                                <div style="width:1px;height:40px;background:var(--muted)"></div>
+                                <div style="width:3px;height:26px;background:var(--muted)"></div>
+                                <div style="width:1px;height:40px;background:var(--muted)"></div>
+                                <div style="width:2px;height:34px;background:var(--muted)"></div>
+                            </div>
+                            <div
+                                style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);letter-spacing:2px">
+                                8 410004 057743</div>
+                        </div>
+                    </div>
+                    <div
+                        style="background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.2);border-radius:14px;padding:16px;animation:scanResult 1s ease 1.5s both">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                            <div>
+                                <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700">Chobani Greek
+                                    Yogurt</div>
+                                <div style="font-size:11px;color:var(--muted)">Plain, 0% Fat · 170g serving</div>
+                            </div>
+                            <div
+                                style="background:var(--green);color:#050a07;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;padding:6px 12px;border-radius:100px">
+                                + Add</div>
+                        </div>
+                        <div style="display:flex;gap:12px">
+                            <div style="text-align:center;flex:1">
+                                <div
+                                    style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--green)">
+                                    100</div>
+                                <div style="font-size:10px;color:var(--muted)">kcal</div>
+                            </div>
+                            <div style="text-align:center;flex:1">
+                                <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#93c5fd">
+                                    17g</div>
+                                <div style="font-size:10px;color:var(--muted)">Protein</div>
+                            </div>
+                            <div style="text-align:center;flex:1">
+                                <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fdba74">
+                                    7g</div>
+                                <div style="font-size:10px;color:var(--muted)">Carbs</div>
+                            </div>
+                            <div style="text-align:center;flex:1">
+                                <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#c4b5fd">
+                                    0g</div>
+                                <div style="font-size:10px;color:var(--muted)">Fats</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+                        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)"><span
+                                style="color:var(--green)">✓</span> Instant scan from any product barcode</div>
+                        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)"><span
+                                style="color:var(--green)">✓</span> Millions of products in our database</div>
+                        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)"><span
+                                style="color:var(--green)">✓</span> Powered by Open Food Facts & USDA</div>
+                    </div>
+                </div>
+
+                <!-- SEARCH PANEL -->
+                <div class="food-logging-panel">
+                    <div
+                        style="position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(163,230,53,0.06) 0%,transparent 70%);pointer-events:none">
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+                        <div
+                            style="width:44px;height:44px;border-radius:14px;background:rgba(163,230,53,0.1);border:1px solid rgba(163,230,53,0.2);display:flex;align-items:center;justify-content:center;font-size:20px">
+                            🔍</div>
+                        <div>
+                            <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700">Food Search</div>
+                            <div style="font-size:12px;color:var(--muted)">Search millions of foods instantly</div>
+                        </div>
+                    </div>
+                    <div
+                        style="background:#080c0a;border:1px solid rgba(163,230,53,0.25);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:16px">
+                        <span style="font-size:16px">🔍</span>
+                        <span style="font-size:14px;color:var(--text);flex:1">chicken breast 100g</span>
+                        <span
+                            style="font-size:10px;color:var(--green);background:rgba(74,222,128,0.1);padding:3px 8px;border-radius:6px;letter-spacing:.5px">SEARCH</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+                        <div class="search-result-item"
+                            style="background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.2);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .2s">
+                            <div>
+                                <div style="font-size:13px;font-weight:600">Chicken Breast, Grilled</div>
+                                <div style="font-size:11px;color:var(--muted)">100g · USDA</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:16px">
+                                <div style="text-align:right">
+                                    <div
+                                        style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--green)">
+                                        165</div>
+                                    <div style="font-size:10px;color:var(--muted)">kcal</div>
+                                </div>
+                                <div style="color:var(--green);font-size:18px">+</div>
+                            </div>
+                        </div>
+                        <div
+                            style="background:var(--bg3);border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .2s">
+                            <div>
+                                <div style="font-size:13px;font-weight:600">Chicken Breast, Raw</div>
+                                <div style="font-size:11px;color:var(--muted)">100g · Open Food Facts</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:16px">
+                                <div style="text-align:right">
+                                    <div
+                                        style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)">
+                                        120</div>
+                                    <div style="font-size:10px;color:var(--muted)">kcal</div>
+                                </div>
+                                <div style="color:var(--muted);font-size:18px">+</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)"><span
+                                style="color:var(--accent)">✓</span> Search by name or brand</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="progress-section" id="progress">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Progress</span>
+                <h2>Your journey,<br />beautifully visualized</h2>
+                <p class="section-desc">Track every milestone with comprehensive analytics that keep you motivated and
+                    on course.</p>
+            </div>
+            <div class="progress-grid reveal">
+                <div class="progress-card">
+                    <div class="progress-card-icon">📈</div>
+                    <div class="progress-card-title">Weight Trends</div>
+                    <div class="progress-card-desc">Visualize your weight loss or gain journey with smooth trend lines
+                        over days, weeks, and months.</div>
+                    <div class="mini-chart">
+                        <div class="chart-bar" style="height:30%;animation-delay:.1s"></div>
+                        <div class="chart-bar" style="height:40%;animation-delay:.15s"></div>
+                        <div class="chart-bar" style="height:35%;animation-delay:.2s"></div>
+                        <div class="chart-bar" style="height:55%;animation-delay:.25s"></div>
+                        <div class="chart-bar" style="height:50%;animation-delay:.3s"></div>
+                        <div class="chart-bar" style="height:65%;animation-delay:.35s"></div>
+                        <div class="chart-bar active" style="height:80%;animation-delay:.4s"></div>
+                    </div>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-card-icon">🏅</div>
+                    <div class="progress-card-title">Streak Tracker</div>
+                    <div class="progress-card-desc">Build lasting habits with daily streaks. Stay consistent and earn
+                        badges as you hit new milestones.</div>
+                    <div id="streakDots" style="margin-top:20px;display:flex;gap:6px;flex-wrap:wrap"></div>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-card-icon">📷</div>
+                    <div class="progress-card-title">Photo Timeline</div>
+                    <div class="progress-card-desc">Document your physical transformation with progress photos organized
+                        in a beautiful timeline gallery.</div>
+                    <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+                        <div
+                            style="height:40px;border-radius:8px;background:rgba(74,222,128,0.1);border:1px solid var(--border)">
+                        </div>
+                        <div
+                            style="height:40px;border-radius:8px;background:rgba(74,222,128,0.15);border:1px solid var(--border)">
+                        </div>
+                        <div
+                            style="height:40px;border-radius:8px;background:rgba(74,222,128,0.2);border:1px solid var(--border)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section style="padding:120px 24px" id="feedback">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Feedback</span>
+                <h2>Tell us what you think</h2>
+                <p class="section-desc">Your feedback shapes CaloMate. Anonymous by default.</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px" class="reveal" id="fbGrid">
+                <div style="background:var(--bg2);border-radius:24px;border:1px solid var(--card-border);padding:36px">
+                    <div id="formWrap">
+                        <div style="font-size:13px;color:var(--muted);margin-bottom:12px;letter-spacing:.3px">How would
+                            you rate CaloMate?</div>
+                        <div id="stars" style="display:flex;gap:8px;margin-bottom:8px">
+                            <span class="star" data-val="1"
+                                style="font-size:32px;cursor:pointer;opacity:.3;transition:opacity .15s,transform .15s;user-select:none">★</span>
+                            <span class="star" data-val="2"
+                                style="font-size:32px;cursor:pointer;opacity:.3;transition:opacity .15s,transform .15s;user-select:none">★</span>
+                            <span class="star" data-val="3"
+                                style="font-size:32px;cursor:pointer;opacity:.3;transition:opacity .15s,transform .15s;user-select:none">★</span>
+                            <span class="star" data-val="4"
+                                style="font-size:32px;cursor:pointer;opacity:.3;transition:opacity .15s,transform .15s;user-select:none">★</span>
+                            <span class="star" data-val="5"
+                                style="font-size:32px;cursor:pointer;opacity:.3;transition:opacity .15s,transform .15s;user-select:none">★</span>
+                        </div>
+                        <div id="ratingCaption"
+                            style="font-family:'Syne',sans-serif;font-size:13px;color:var(--green);min-height:20px;margin-bottom:20px;letter-spacing:.3px">
+                        </div>
+
+                        <div
+                            style="font-size:12px;color:var(--muted);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase">
+                            What did you enjoy?</div>
+                        <div id="fbTags" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+                            <span class="fb-tag" data-tag="Calorie tracking"
+                                style="padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;transition:all .2s;user-select:none">Calorie
+                                tracking</span>
+                            <span class="fb-tag" data-tag="Macro insights"
+                                style="padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;transition:all .2s;user-select:none">Macro
+                                insights</span>
+                            <span class="fb-tag" data-tag="Barcode scanner"
+                                style="padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;transition:all .2s;user-select:none">Barcode
+                                scanner</span>
+                            <span class="fb-tag" data-tag="Food search"
+                                style="padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;transition:all .2s;user-select:none">Food
+                                search</span>
+                            <span class="fb-tag" data-tag="Progress charts"
+                                style="padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;transition:all .2s;user-select:none">Progress
+                                charts</span>
+                            <span class="fb-tag" data-tag="UI Design"
+                                style="padding:6px 14px;border-radius:100px;font-size:12px;border:1px solid var(--card-border);color:var(--muted);cursor:pointer;transition:all .2s;user-select:none">UI
+                                Design</span>
+                        </div>
+
+                        <div style="margin-bottom:16px">
+                            <label
+                                style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase">Your
+                                name (optional)</label>
+                            <input id="fbName" type="text" placeholder="enter your name" maxlength="40"
+                                style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s" />
+                        </div>
+                        <div style="margin-bottom:20px">
+                            <label
+                                style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase">Share
+                                your experience</label>
+                            <textarea id="fbText" placeholder="What do you love? What could be better?"
+                                style="width:100%;height:100px;background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;resize:none;line-height:1.6;transition:border-color .2s"></textarea>
+                        </div>
+                        <button id="fbSubmit" disabled
+                            style="width:100%;padding:14px;border-radius:100px;background:var(--green);border:none;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#050a07;transition:all .2s;letter-spacing:.3px;opacity:.5">Submit
+                            Feedback</button>
+                    </div>
+                    <div id="fbSuccess" style="display:none;text-align:center;padding:40px 0">
+                        <div style="font-size:48px;margin-bottom:16px">🎉</div>
+                        <div
+                            style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--green);margin-bottom:8px">
+                            Thank you!</div>
+                        <div style="font-size:14px;color:var(--muted)">Your feedback helps make CaloMate better for
+                            everyone.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / DOWNLOAD -->
+    <section class="cta-section" id="download">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Download</span>
+                <h2>Start your nutrition<br />journey today</h2>
+                <p>Free to download. Join us in transforming your health.</p>
+                <div class="store-buttons">
+                    <a href="https://drive.google.com/uc?export=download&id=1WVVv4nFeIAN2dTBZFpoxVw2RiCkWvmY4"
+                        class="store-btn">
+                        <div>
+                            <span class="store-btn-name">Download ⬇</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="padding:80px 24px 40px;border-top:1px solid var(--border);position:relative;z-index:1">
+        <div style="max-width:1100px;margin:0 auto">
+            <div class="footer-grid"
+                style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px">
+                <div>
+                    <div
+                        style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--green);margin-bottom:16px">
+                        <span style="color:var(--text)">Calo</span>Mate
+                    </div>
+                    <p
+                        style="font-size:14px;color:var(--muted);line-height:1.8;max-width:280px;font-weight:300;margin-bottom:24px">
+                        Your intelligent nutrition companion. Track calories, monitor macros, and visualize your health
+                        journey.</p>
+                    <div style="display:flex; gap:10px">
+                        <a href="https://www.facebook.com/ayoub.blm.810567" target="_blank" class="footer-social"
+                            title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/ay.oub514/" target="_blank" class="footer-social"
+                            title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <div
+                        style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);letter-spacing:.5px;margin-bottom:20px">
+                        PRODUCT</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:12px">
+                        <li><a href="#features" class="footer-link">Features</a></li>
+                        <li><a href="#how" class="footer-link">How it works</a></li>
+                        <li><a href="#download" class="footer-link">Download</a></li>
+                        <li><a href="#feedback" class="footer-link">Feedback</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div
+                        style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);letter-spacing:.5px;margin-bottom:20px">
+                        CONTACT</div>
+                    <div style="display:flex;flex-direction:column;gap:14px">
+                        <a href="mailto:ayoubbelme2003@gmail.com" class="footer-contact-link">
+                            <div
+                                style="width:32px;height:32px;border-radius:8px;background:rgba(74,222,128,0.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">
+                                ✉️</div>
+                            <span class="footer-contact-text">ayoubbelme2003@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin-bottom:32px">
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+                <div style="font-size:12px;color:var(--muted)">© 2025 CaloMate. All rights reserved.</div>
+                <div style="display:flex;align-items:center;gap:6px">
+                    <div
+                        style="width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s infinite">
+                    </div>
+                    <span style="font-size:12px;color:var(--muted)">Powered by USDA & Open Food Facts</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ── Streak dots ──────────────────────────────────────
+        (function () {
+            const el = document.getElementById('streakDots');
+            if (!el) return;
+            for (let i = 0; i < 21; i++) {
+                const d = document.createElement('div');
+                const filled = i < 14 || i === 20;
+                d.style.cssText = `width:18px;height:18px;border-radius:4px;background:${filled ? 'rgba(74,222,128,0.6)' : 'rgba(255,255,255,0.06)'};border:1px solid ${filled ? 'rgba(74,222,128,0.4)' : 'rgba(255,255,255,0.05)'}`;
+                el.appendChild(d);
+            }
+        })();
+
+        // ── Feedback form ────────────────────────────────────
+        (function () {
+            const KEY = 'calomate_feedback';
+            const captions = ['', 'Needs work', 'Could be better', 'Pretty good!', 'Really good!', 'Love it! ✨'];
+            let rating = 0, tags = [];
+
+            function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } }
+            function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+
+            document.querySelectorAll('.star').forEach(s => {
+                s.addEventListener('mouseenter', () => hl(+s.dataset.val));
+                s.addEventListener('mouseleave', () => hl(rating));
+                s.addEventListener('click', () => {
+                    rating = +s.dataset.val;
+                    hl(rating);
+                    document.getElementById('ratingCaption').textContent = captions[rating];
+                    const btn = document.getElementById('fbSubmit');
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                });
+            });
+            function hl(n) {
+                document.querySelectorAll('.star').forEach(s => {
+                    s.style.opacity = +s.dataset.val <= n ? '1' : '.3';
+                });
+            }
+
+            document.querySelectorAll('.fb-tag').forEach(t => {
+                t.addEventListener('click', () => {
+                    t.classList.toggle('fb-selected');
+                    const v = t.dataset.tag;
+                    tags = t.classList.contains('fb-selected') ? [...tags, v] : tags.filter(x => x !== v);
+                });
+            });
+
+            const SHEETDB_URL = 'https://sheetdb.io/api/v1/p9g5wxbysg84i';
+
+            document.getElementById('fbSubmit').addEventListener('click', async () => {
+                const btn = document.getElementById('fbSubmit');
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+
+                const entry = {
+                    date: new Date().toISOString(),
+                    name: document.getElementById('fbName').value.trim() || 'Anonymous',
+                    rating: rating,
+                    tags: tags.join(', '),
+                    text: document.getElementById('fbText').value.trim()
+                };
+
+                try {
+                    await fetch(SHEETDB_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ data: entry })
+                    });
+                } catch (e) { }
+
+                document.getElementById('formWrap').style.display = 'none';
+                document.getElementById('fbSuccess').style.display = 'block';
+            });
+        })();
+
+        window.adminFeedback = function () {
+            const data = JSON.parse(localStorage.getItem('calomate_feedback') || '[]');
+            if (!data.length) { console.log('No feedback yet.'); return; }
+            const avg = (data.reduce((s, r) => s + r.rating, 0) / data.length).toFixed(1);
+            console.log('%c CaloMate Feedback ', 'background:#4ADE80;color:#050a07;font-weight:bold;font-size:14px;padding:4px 8px;border-radius:4px');
+            console.log(`⭐ Average: ${avg}/5  |  Total: ${data.length} review${data.length > 1 ? 's' : ''}\n`);
+            data.forEach((r, i) => {
+                console.log(`%c#${i + 1} ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} — ${r.name}`, 'color:#4ADE80;font-weight:bold');
+                if (r.tags.length) console.log(`   Tags: ${r.tags.join(', ')}`);
+                if (r.text) console.log(`   "${r.text}"`);
+                console.log(`   ${new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}\n`);
+            });
+        };
+
+        window.exportFeedback = function () {
+            const data = JSON.parse(localStorage.getItem('calomate_feedback') || '[]');
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'calomate-feedback.json';
+            a.click();
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+        const macroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.macro-bar-fill').forEach(b => b.style.animationPlayState = 'running');
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.macro-visual').forEach(m => macroObserver.observe(m));
+    </script>
+</body>
+
+</html>
